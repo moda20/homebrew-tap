@@ -15,8 +15,8 @@
 class OutlineSyncCli < Formula
   desc "Sync Outline documents to local markdown files"
   homepage "https://github.com/moda20/outlineSync"
-  url "https://github.com/moda20/outlineSync/releases/download/v0.1.0/outline-sync-cli-v0.1.0.tar.gz"
-  sha256 "0a36206664ef283228eac56b8ec97986734e27f7a5755f26cf286cac6eaa6c16"
+  url "https://github.com/moda20/outlineSync/releases/download/v0.1.1/outline-sync-cli-v0.1.1.tar.gz"
+  sha256 "88f5308e7913ca990cbeadafa4ead30192efecfefbd512cf62972e0d09d0184c"
   license "MIT"
 
   livecheck do
@@ -30,6 +30,7 @@ class OutlineSyncCli < Formula
     libexec.install "dist/index.js"
     libexec.install "dist/package.json"
     (libexec/"menubar").install "dist/menubar/main.swift"
+    (libexec/"systemd").install "dist/systemd/outlineSync.service.example"
     (libexec/"examples").install "examples/config.example.yaml", "examples/.env.example"
     bin.install_symlink libexec/"index.js" => "outline-sync"
   end
